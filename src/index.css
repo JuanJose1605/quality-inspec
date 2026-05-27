@@ -1,0 +1,175 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --primary: #222833;
+  --primary-dark: #090a0c;
+  --primary-light: #2c3e50;
+
+  --secondary: #cc3333;
+  --secondary-dark: #8a1919;
+
+  --dark: #090a0c;
+  --light: #F5F5F5;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  color: #2C3E50;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Poppins', sans-serif;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #f1f1f1; }
+::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 3px; }
+
+/* Section label */
+.section-label {
+  @apply text-secondary font-semibold text-sm uppercase tracking-widest mb-3;
+}
+
+/* Gradient text */
+.gradient-text {
+  background: linear-gradient(135deg, #090a0c, #cc3333);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Hero parallax background */
+.hero-bg {
+  background:
+  linear-gradient(
+    135deg,
+    rgba(9,10,12,.95) 0%,
+    rgba(34,40,51,.90) 45%,
+    rgba(44,62,80,.93) 100%
+  ),
+  url('/banner.jpg')
+  center/cover no-repeat;
+}
+
+/* Card hover */
+.card-hover {
+  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.card-hover:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 25px 50px rgba(10, 61, 145, 0.15);
+}
+
+/* Nav glass */
+.nav-glass {
+  background: rgba(255, 255, 255, 0.97);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+/* Animated underline */
+.nav-link {
+  position: relative;
+}
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: #cc3333;
+  transition: width 0.3s ease;
+}
+.nav-link:hover::after, .nav-link.active::after {
+  width: 100%;
+}
+
+/* Counter animation */
+@keyframes countUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Parallax */
+.parallax-slow {
+  will-change: transform;
+}
+
+/* Shimmer effect */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.btn-primary {
+  @apply bg-secondary text-white font-semibold px-8 py-3 rounded-full transition-all duration-300;
+  box-shadow: 0 4px 20px rgba(204,51,51,.35);
+}
+.btn-primary:hover {
+  @apply bg-secondary-dark;
+  box-shadow: 0 8px 30px rgba(204,51,51,.5);
+  transform: translateY(-2px);
+}
+
+.btn-outline {
+  @apply border-2 border-white text-white font-semibold px-8 py-3 rounded-full transition-all duration-300;
+}
+.btn-outline:hover {
+  @apply bg-white text-primary;
+  transform: translateY(-2px);
+}
+
+/* Certification badge */
+.cert-badge {
+  @apply bg-white rounded-2xl p-6 flex flex-col items-center text-center shadow-md card-hover border border-gray-100;
+}
+
+/* Section divider */
+.section-divider {
+  width: 60px;
+  height: 4px;
+  background: linear-gradient(90deg, #090a0c, #cc3333);
+  border-radius: 2px;
+  margin: 16px auto 0;
+}
+
+/* Marquee */
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.marquee-track {
+  animation: marquee 25s linear infinite;
+}
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* Gallery zoom */
+.gallery-item {
+  overflow: hidden;
+  border-radius: 12px;
+}
+.gallery-item img {
+  transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.gallery-item:hover img {
+  transform: scale(1.08);
+}
+
+/* Floating dots background */
+.dots-bg {
+  background-image: radial-gradient(circle, #090a0c 1px, transparent 1px);
+  background-size: 30px 30px;
+}
